@@ -1,18 +1,10 @@
-# Sistema de Monitorización Prometheus + Grafana
+# Arquitectura del sistema
 
-Este es un proyecto sencillo para monitorizar un servidor usando Docker.
+El sistema recoge datos del servidor, los guarda y los muestra en gráficas.
 
-## Tecnologías
-* Docker y Docker Compose
-* Prometheus (para guardar las métricas)
-* Grafana (para hacer las gráficas)
-* Node Exporter (para leer los datos del servidor)
-
-## Enlaces rápidos
-* [Arquitectura](architecture.md)
-* [Despliegue](deployment.md)
-* [Manual de usuario](user_manual.md)
-
-## Inicio rápido
-Para arrancar todo, usa:
-`docker compose up -d`
+## Diagrama de arquitectura
+```mermaid
+graph LR
+    A[Servidor con Node Exporter] -->|Recoge datos :9100| B(Prometheus :9090)
+    B -->|Consulta PromQL| C[Grafana :3000]
+    D[Administrador] -->|Ve las gráficas| C
